@@ -52,7 +52,7 @@ class AutoGluonEvaluator:
                 'hyperparameter_tune_kwargs': self.config['autogluon']['hyperparameter_tune_kwargs'],
                 'ag_args_fit': self.config['autogluon']['ag_args_fit']
             }
-
+            # Turn off class weights
             # fit_args['ag_args_fit'] = {'auto_class_weights': False}
             
             if val_data is not None:
@@ -157,13 +157,13 @@ def main():
     evaluator = AutoGluonEvaluator()
     
     datasets_to_evaluate = [
-        "imbalance_minority",
-        "imbalance_gradual", 
-        "duplicate_semantic",
-        "duplicate_near",
-        "outlier_class0",
+        # "imbalance_minority",
+        # "imbalance_gradual", 
+        # "duplicate_semantic",
+        # "duplicate_near",
+        # "outlier_class0",
         "outlier_major",
-        "processed" 
+        # "processed" 
     ]
     
     all_results = {}

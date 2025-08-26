@@ -63,6 +63,10 @@ class FinalEvaluator:
                 'hyperparameter_tune_kwargs': self.config['autogluon']['hyperparameter_tune_kwargs'],
                 'ag_args_fit': self.config['autogluon']['ag_args_fit']
             }
+
+            #Turn off class weights
+            # fit_args['ag_args_fit'] = {'auto_class_weights': False}
+
             
             if val_data is not None:
                 fit_args['tuning_data'] = val_data
@@ -71,6 +75,8 @@ class FinalEvaluator:
             fit_args['num_stack_levels'] = 1
             fit_args['use_bag_holdout'] = True 
             predictor.fit(**fit_args)
+
+            
             
             predictions = predictor.predict(test_data)
             y_true = test_data['label']

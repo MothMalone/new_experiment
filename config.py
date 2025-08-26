@@ -46,7 +46,7 @@ AUTOGLUON_CONFIG = {
         "eval_metric": "accuracy",
         
         # Training configuration
-        "time_limit": 500,  # 50 minutes
+        "time_limit": 600,  # 50 minutes
         "presets": "best_quality",
         "verbosity": 2,
         
@@ -72,7 +72,7 @@ AUTOGLUON_CONFIG = {
         
         # Memory settings
         "ag_args_fit": {
-            "ag.max_memory_usage_ratio": 5,
+            "ag.max_memory_usage_ratio": 8,
             'num_gpus': 1
         },
         
